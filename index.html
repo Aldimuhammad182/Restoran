@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Menu Restoran Modern</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts - Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              lightest: '#F5F5F5',
+              light: '#DFF1F1',
+              primary: '#BBD5DA',
+              dark: '#5C7E83',
+              darker: '#2E4346'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F5F5F5;
+    }
+    /* Animasi transisi halaman */
+    .page-transition {
+      transition: all 0.3s ease-in-out;
+    }
+    .hidden-page {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .active-page {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen text-slate-800 flex flex-col justify-between">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-brand-light shadow-sm sticky top-0 z-50">
+    <div class="max-w-md mx-auto px-4 py-4 flex items-center justify-between">
+      <div class="flex items-center space-x-2">
+        <div class="p-2 bg-brand-light rounded-lg text-brand-dark">
+          <i data-lucide="utensils-crossicons" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-brand-darker tracking-tight">Rasa Nusantara</h1>
+          <p class="text-xs text-slate-500" id="header-subtitle">Digital Menu & Ordering</p>
+        </div>
+      </div>
+      <div id="table-badge" class="hidden bg-brand-light text-brand-dark font-semibold px-3 py-1 rounded-full text-xs border border-brand-primary">
+        Meja: <span id="display-table-number">-</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER (Mobile First, Max-Width MD) -->
+  <main class="max-w-md w-full mx-auto px-4 py-6 flex-grow">
+
+    <!-- ================= HALAMAN 1: PILIH MEJA ================= -->
+    <div id="page-table" class="page-transition active-page">
+      <div class="bg-white rounded-3xl p-8 shadow-md border border-brand-light text-center my-4">
+        <div class="w-20 h-20 bg-brand-light rounded-full flex items-center justify-center mx-auto mb-6">
+          <i data-lucide="door-closed" class="w-10 h-10 text-brand-dark"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-brand-darker mb-2">Selamat Datang!</h2>
+        <p class="text-sm text-slate-500 mb-8">Silakan masukkan nomor meja Anda untuk mulai menjelajahi menu hidangan lezat kami.</p>
+
+        <form id="form-table" onsubmit="submitTable(event)" class="space-y-6">
+          <div>
+            <label for="table-input" class="block text-left text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Nomor Meja</label>
+            <input 
+              type="number" 
+              id="table-input" 
+              min="1" 
+              max="50" 
+              required 
+              placeholder="Contoh: 12" 
+              class="w-full px-4 py-4 text-center text-xl font-bold border-2 border-brand-light focus:border-brand-primary rounded-2xl focus:outline-none transition-colors"
+            >
+          </div>
+          <button 
+            type="submit" 
+            class="w-full bg-brand-primary hover:bg-brand-dark text-slate-900 hover:text-white font-semibold py-4 rounded-2xl shadow-md transition-all flex items-center justify-center space-x-2"
+          >
+            <span>Lihat Menu</span>
+            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= HALAMAN 2: DAFTAR MENU ================= -->
+    <div id="page-menu" class="page-transition hidden-page">
+      <!-- Banner Sambutan -->
+      <div class="bg-gradient-to-r from-brand-light to-brand-primary rounded-3xl p-6 mb-6 shadow-sm">
+        <h3 class="text-lg font-bold text-brand-darker mb-1">Makan Enak Hari Ini?</h3>
+        <p class="text-xs text-brand-dark">Pilih hidangan spesial terbaik kami di bawah ini.</p>
+      </div>
+
+      <!-- Kategori: Makanan -->
+      <div class="mb-6">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-dark mb-3 flex items-center">
+          <i data-lucide="soup" class="w-4 h-4 mr-2"></i> Makanan Utama
+        </h3>
+        <div class="space-y-4">
+          <!-- Item 1: Nasi Goreng Spesial -->
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-brand-light flex space-x-4">
+            <div class="w-24 h-24 bg-brand-light rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center relative">
+              <!-- SVG Nasi Goreng Spesial -->
+              <svg viewBox="0 0 100 100" class="w-16 h-16 text-brand-dark">
+                <circle cx="50" cy="65" r="25" fill="#E28743" />
+                <ellipse cx="50" cy="55" rx="15" ry="10" fill="#F4D068" />
+                <circle cx="45" cy="53" r="3" fill="#D32F2F" />
+                <path d="M48,60 Q52,58 56,60" stroke="#FFF" stroke-width="2" fill="none" />
+                <path d="M25,75 L75,75" stroke="#8D6E63" stroke-width="6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="flex-grow flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-800">Nasi Goreng Spesial</h4>
+                <p class="text-xs text-slate-500 line-clamp-2">Nasi goreng bumbu legendaris dengan topping telur mata sapi, suwiran ayam, dan kerupuk renyah.</p>
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <span class="font-bold text-brand-dark text-sm">Rp 25.000</span>
+                <div class="flex items-center space-x-2 bg-brand-light rounded-full p-1">
+                  <button onclick="changeQuantity('m1', -1)" class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-slate-700 shadow-sm font-bold focus:outline-none">-</button>
+                  <span id="qty-m1" class="w-6 text-center font-bold text-xs">0</span>
+                  <button onclick="changeQuantity('m1', 1)" class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-slate-700 shadow-sm font-bold focus:outline-none">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2: Nasi Goreng Seafood -->
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-brand-light flex space-x-4">
+            <div class="w-24 h-24 bg-brand-light rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center">
+              <!-- SVG Nasi Goreng Seafood -->
+              <svg viewBox="0 0 100 100" class="w-16 h-16 text-brand-dark">
+                <circle cx="50" cy="65" r="25" fill="#CD7F32" />
+                <!-- Udang -->
+                <path d="M40,50 Q45,40 55,45 Q50,55 40,50" fill="#FF8A80" />
+                <!-- Kerang -->
+                <circle cx="60" cy="55" r="6" fill="#FFF8E1" stroke="#FFD54F" />
+                <path d="M25,75 L75,75" stroke="#8D6E63" stroke-width="6" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="flex-grow flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-800">Nasi Goreng Seafood</h4>
+                <p class="text-xs text-slate-500 line-clamp-2">Nasi goreng wangi gurih dimasak dengan udang segar, cumi kenyal, bakso ikan, dan bumbu spesial oriental.</p>
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <span class="font-bold text-brand-dark text-sm">Rp 32.000</span>
+                <div class="flex items-center space-x-2 bg-brand-light rounded-full p-1">
+                  <button onclick="changeQuantity('m2', -1)" class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-slate-700 shadow-sm font-bold focus:outline-none">-</button>
+                  <span id="qty-m2" class="w-6 text-center font-bold text-xs">0</span>
+                  <button onclick="changeQuantity('m2', 1)" class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-slate-700 shadow-sm font-bold focus:outline-none">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kategori: Minuman -->
+      <div class="mb-24">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-brand-dark mb-3 flex items-center">
+          <i data-lucide="cup-soda" class="w-4 h-4 mr-2"></i> Minuman Segar
+        </h3>
+        <div class="space-y-4">
+          <!-- Item 3: Es Teh -->
+          <div class="bg-white p-4 rounded-2xl shadow-sm border border-brand-light flex space-x-4">
+            <div class="w-24 h-24 bg-brand-light rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center">
+              <!-- SVG Es Teh -->
+              <svg viewBox="0 0 100 100" class="w-16 h-16 text-brand-dark">
+                <path d="M35,30 L65,30 L60,80 L40,80 Z" fill="#E5C158" opacity="0.8" />
+                <rect x="42" y="35" width="8" height="8" fill="#FFF" opacity="0.6" rx="2" />
+                <rect x="50" y="45" width="8" height="8" fill="#FFF" opacity="0.6" rx="2" />
+                <line x1="55" y1="20" x2="45" y2="75" stroke="#D32F2F" stroke-width="4" stroke-linecap="round" />
+                <path d="M30,25 L70,25" stroke="#757575" stroke-width="2" />
+              </svg>
+            </div>
+            <div class="flex-grow flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-800">Es Teh Manis</h4>
+                <p class="text-xs text-slate-500 line-clamp-2">Seduhan teh melati pilihan yang harum, disajikan dingin dengan tingkat kemanisan yang pas.</p>
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <span class="font-bold text-brand-dark text-sm">Rp 6.000</span>
+                <div class="flex items-center space-x-2 bg-brand-light rounded-full p-1">
+                  <button onclick="changeQuantity('m3', -1)" class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-slate-700 shadow-sm font-bold focus:outline-none">-</button>
+                  <span id="qty-m3" class="w-6 text-center font-bold text-xs">0</span>
+                  <button onclick="changeQuantity('m3', 1)" class="w-6 h-6 rounded-full bg-white flex items-center justify-center text-slate-700 shadow-sm font-bold focus:outline-none">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Cart Bottom Bar -->
+      <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-brand-light shadow-lg z-40">
+        <div class="max-w-md mx-auto px-4 py-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs text-slate-500">Total Pesanan</p>
+            <p id="floating-total" class="text-lg font-bold text-brand-darker">Rp 0</p>
+          </div>
+          <button 
+            id="btn-pesan" 
+            onclick="goToPayment()" 
+            disabled
+            class="bg-slate-300 text-slate-500 font-semibold px-6 py-3 rounded-2xl cursor-not-allowed transition-all flex items-center space-x-2"
+          >
+            <span>Pesan Sekarang</span>
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= HALAMAN 3: PEMBAYARAN QRIS ================= -->
+    <div id="page-payment" class="page-transition hidden-page">
+      <div class="bg-white rounded-3xl p-6 shadow-md border border-brand-light my-4">
+        
+        <!-- Detail Struk Mini -->
+        <div class="border-b-2 border-dashed border-slate-200 pb-4 mb-4">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="font-bold text-slate-800 text-lg">Detail Tagihan</h3>
+            <span class="text-xs bg-slate-100 px-3 py-1 rounded-full text-slate-600 font-medium">Meja <span id="summary-table">-</span></span>
+          </div>
+          
+          <!-- List Item Dibeli -->
+          <div id="order-summary-list" class="space-y-2 text-sm text-slate-600">
+            <!-- Isi dinamis via JS -->
+          </div>
+        </div>
+
+        <!-- Total Tagihan -->
+        <div class="flex justify-between items-center mb-6">
+          <span class="font-semibold text-slate-700">Total Pembayaran</span>
+          <span id="summary-total" class="text-xl font-bold text-brand-dark">Rp 0</span>
+        </div>
+
+        <!-- QRIS Box -->
+        <div class="bg-brand-light rounded-2xl p-6 text-center mb-6 border border-brand-primary">
+          <div class="mb-2">
+            <!-- QRIS Brand Logo Mockup -->
+            <div class="inline-flex items-center space-x-1 bg-white px-3 py-1 rounded-full shadow-sm text-[10px] font-bold tracking-widest text-red-600">
+              <span class="text-blue-900">QR</span><span>IS</span>
+            </div>
+          </div>
+          <p class="text-[10px] text-slate-500 mb-4">Pindai kode QR di bawah ini menggunakan aplikasi perbankan atau e-wallet pilihan Anda.</p>
+          
+          <!-- Simulasi Barcode QRIS -->
+          <div class="bg-white p-4 rounded-xl inline-block shadow-sm relative">
+            <svg id="qris-barcode" viewBox="0 0 100 100" class="w-40 h-40 mx-auto">
+              <!-- Background Grid Simulation -->
+              <rect width="100" height="100" fill="#fff"/>
+              <!-- Angker Sudut-sudut QR Code -->
+              <rect x="5" y="5" width="25" height="25" fill="#2E4346"/>
+              <rect x="10" y="10" width="15" height="15" fill="#fff"/>
+              <rect x="13" y="13" width="9" height="9" fill="#2E4346"/>
+              
+              <rect x="70" y="5" width="25" height="25" fill="#2E4346"/>
+              <rect x="75" y="10" width="15" height="15" fill="#fff"/>
+              <rect x="78" y="13" width="9" height="9" fill="#2E4346"/>
+              
+              <rect x="5" y="70" width="25" height="25" fill="#2E4346"/>
+              <rect x="10" y="75" width="15" height="15" fill="#fff"/>
+              <rect x="13" y="78" width="9" height="9" fill="#2E4346"/>
+              
+              <!-- Pola QR Acak yang Estetik -->
+              <rect x="35" y="15" width="10" height="5" fill="#2E4346"/>
+              <rect x="50" y="10" width="5" height="15" fill="#2E4346"/>
+              <rect x="60" y="20" width="8" height="8" fill="#2E4346"/>
+              <rect x="15" y="35" width="15" height="10" fill="#2E4346"/>
+              <rect x="40" y="40" width="20" height="20" fill="#2E4346"/>
+              <rect x="15" y="50" width="5" height="15" fill="#2E4346"/>
+              <rect x="70" y="45" width="15" height="10" fill="#2E4346"/>
+              <rect x="45" y="70" width="10" height="15" fill="#2E4346"/>
+              <rect x="75" y="75" width="15" height="15" fill="#2E4346"/>
+              <!-- Titik Kecil Acak -->
+              <rect x="35" y="60" width="4" height="4" fill="#2E4346"/>
+              <rect x="65" y="35" width="4" height="4" fill="#2E4346"/>
+              <rect x="85" y="35" width="4" height="4" fill="#2E4346"/>
+              <rect x="65" y="65" width="4" height="4" fill="#2E4346"/>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <!-- Logo kecil di tengah QR -->
+              <div class="bg-white p-1 rounded-md shadow-md border border-brand-light">
+                <i data-lucide="utensils" class="w-5 h-5 text-brand-dark"></i>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs font-semibold text-slate-700 mt-4">NAMA MERCHANT: RASA NUSANTARA</p>
+          <p class="text-[10px] text-slate-400">NMID: ID102938475620</p>
+        </div>
+
+        <!-- Tombol Aksi Akhir -->
+        <div class="space-y-3">
+          <button 
+            onclick="confirmPayment()" 
+            class="w-full bg-brand-primary hover:bg-brand-dark text-slate-900 hover:text-white font-bold py-4 rounded-2xl shadow-md transition-all flex items-center justify-center space-x-2"
+          >
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+            <span>Saya Sudah Membayar</span>
+          </button>
+          
+          <button 
+            onclick="goBackToMenu()" 
+            class="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold py-3 rounded-2xl transition-all flex items-center justify-center space-x-1"
+          >
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>Ubah Pesanan</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ================= MODAL NOTIFIKASI SUKSES ================= -->
+    <div id="payment-modal" class="fixed inset-0 bg-slate-900 bg-opacity-50 z-50 flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl border border-brand-light transform scale-95 transition-transform duration-300">
+        <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6 text-green-500 animate-bounce">
+          <i data-lucide="party-popper" class="w-10 h-10"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-800 mb-2">Pesanan Diproses!</h3>
+        <p class="text-xs text-slate-500 mb-6 leading-relaxed">
+          Terima kasih! Pembayaran Anda sedang diverifikasi. Pesanan akan segera diantarkan ke <strong class="text-slate-800">Meja <span id="success-table-number"></span></strong>. Selamat menikmati hidangan!
+        </p>
+        <button 
+          onclick="resetOrder()" 
+          class="w-full bg-brand-primary hover:bg-brand-dark text-slate-900 hover:text-white font-semibold py-3 rounded-2xl transition-all shadow-md"
+        >
+          Pesan Menu Baru
+        </button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-white border-t border-brand-light py-6 text-center text-xs text-slate-400 mt-auto">
+    <div class="max-w-md mx-auto px-4">
+      <p>&copy; 2026 Rasa Nusantara. Dibuat dengan cinta & kelezatan.</p>
+    </div>
+  </footer>
+
+  <script>
+    // State management aplikasi
+    const state = {
+      tableNumber: null,
+      menu: {
+        m1: { name: 'Nasi Goreng Spesial', price: 25000, qty: 0 },
+        m2: { name: 'Nasi Goreng Seafood', price: 32000, qty: 0 },
+        m3: { name: 'Es Teh Manis', price: 6000, qty: 0 }
+      }
+    };
+
+    // Inisialisasi ikon Lucide
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+
+    // HALAMAN 1: Submit Meja
+    function submitTable(event) {
+      event.preventDefault();
+      const input = document.getElementById('table-input');
+      const tableVal = input.value.trim();
+      
+      if (tableVal && tableVal > 0) {
+        state.tableNumber = tableVal;
+        
+        // Update header & element visual lainnya
+        document.getElementById('display-table-number').innerText = tableVal;
+        document.getElementById('table-badge').classList.remove('hidden');
+        document.getElementById('header-subtitle').innerText = "Menu Makanan Enak";
+
+        // Transisi ke Halaman Menu
+        switchPage('page-table', 'page-menu');
+      }
+    }
+
+    // Ubah kuantitas makanan / minuman
+    function changeQuantity(itemId, val) {
+      const item = state.menu[itemId];
+      if (!item) return;
+
+      const newQty = item.qty + val;
+      if (newQty 
